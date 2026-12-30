@@ -1,0 +1,52 @@
+# Pre-registered settings and claims. Committed before the database is built or any rule or model is scored.
+project:
+  course: FTEC 6310 Financial Information and Analytics, UT Dallas, Fall 2025 (Fraud Detection Database System project)
+  submitted: 2025-12-01
+  status: rebuilt after submission
+  submitted_report: >
+    A Word report with the use case, ERD and table design and a results section (logistic regression and XGBoost on
+    SMOTE-balanced data). No code, query output or notebook was kept, so none of its numbers can be traced.
+
+data:
+  file: data/creditcard.csv
+  source: "Machine Learning Group, ULB: Credit Card Fraud Detection (Kaggle mlg-ulb/creditcardfraud)"
+  sha256: 9ffcbfe0553c4350b834b7eb504b71ab83f1d3004b54b15af65c1f222c5cffb2
+  database: data/fraud.db
+
+split:                          # by time, never shuffled: the past is used to judge the future
+  train: 0.60
+  validation: 0.20              # test is the last 20% of transactions by time
+
+rules:                          # SQL rules: one threshold per feature, set on the training rows only
+  features: [V14, V17, V12, V10, V16, V3]
+  threshold_search: train quantiles 0.001 to 0.10 in steps of 0.001, lower tail, best F1 on train
+  combine: flag when at least k of the features are past their threshold; k chosen by best F1 on validation
+  amount_rule: flag the top 1% of amounts in training (a common rule of thumb, scored as a baseline)
+
+models:
+  logistic:
+    class_weight: balanced
+    C: 1.0
+    max_iter: 2000
+  boosting:                     # scikit-learn HistGradientBoostingClassifier
+    learning_rate: 0.05
+    max_iter: 400
+    max_leaf_nodes: 31
+    l2_regularization: 1.0
+    early_stopping: true
+    validation_fraction: 0.15
+    seed: 42
+  threshold: best F1 on validation; also reported at 0.5
+  features: V1-V28, log(1 + Amount), hour of day
+
+baselines:
+  flag_nothing: approve every transaction
+  amount_rule: see rules.amount_rule
+
+claims:                         # blind: written before any query or model was run on this data
+  c1: {text: "Balanced logistic regression at a 0.5 cut-off has test recall of at least 0.85 and precision of at most 0.10, the pattern the submitted report gave (91% and 6%)", blind: true}
+  c2: {text: "Gradient boosting at the validation-chosen cut-off reaches test precision of at least 0.80 and recall of at least 0.75 (the report gave 85% and 88% for XGBoost)", blind: true}
+  c3: {text: "The best SQL rule set reaches test F1 of at least 0.60", blind: true}
+  c4: {text: "Gradient boosting beats the best SQL rule set on test F1 by at least 0.10", blind: true}
+  c5: {text: "Gradient boosting has a higher test average precision than logistic regression", blind: true}
+  c6: {text: "The best SQL rule set catches at least half of the test fraud by dollar amount", blind: true}

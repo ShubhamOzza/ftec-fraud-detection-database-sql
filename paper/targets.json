@@ -1,0 +1,8 @@
+{
+ "_source": "Numbers from my submitted report (Financial Information and Analytics Project Report.docx, 1 December 2025). None can be traced to code.",
+ "submitted": {"n_transactions": 284807, "fraud_share_pct": 0.172, "logistic_recall": 0.91, "logistic_precision": 0.06,
+               "xgboost_recall": 0.88, "xgboost_precision": 0.85, "top_components": ["V14", "V17", "V12"]},
+ "brief": {"components": ["Credit card holder", "Credit card", "Merchant", "Merchant category", "Transaction",
+                          "Compliance and reporting", "Card issuer", "User roles and permissions"],
+           "documents": ["Use case diagram", "Sequence diagram", "Data flow diagram", "Entity relationship diagram", "Database tables"]}
+}
