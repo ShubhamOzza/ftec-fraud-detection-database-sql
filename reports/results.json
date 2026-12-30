@@ -1,0 +1,806 @@
+{
+ "database": {
+  "sha256": "9ffcbfe0553c4350b834b7eb504b71ab83f1d3004b54b15af65c1f222c5cffb2",
+  "table_rows": {
+   "card_issuer": 0,
+   "cardholder": 0,
+   "card": 0,
+   "merchant_category": 0,
+   "merchant": 0,
+   "txn": 284807,
+   "fraud_rule": 0,
+   "fraud_alert": 0,
+   "app_role": 3,
+   "app_user": 0,
+   "disposition": 0,
+   "compliance_report": 0
+  },
+  "after_scoring": {
+   "fraud_rule": 2,
+   "fraud_alert": 162,
+   "disposition": 63,
+   "compliance_report": 1
+  }
+ },
+ "profile": {
+  "n": 284807,
+  "fraud": 492,
+  "share": 0.001727485630620034,
+  "hours_covered": 47.99777777777778,
+  "by_split": {
+   "test": {
+    "n": 56961,
+    "fraud": 75,
+    "share": 0.0013166903670932743,
+    "first_s": 145249.0,
+    "last_s": 172792.0
+   },
+   "train": {
+    "n": 170884,
+    "fraud": 360,
+    "share": 0.0021066922590763323,
+    "first_s": 0.0,
+    "last_s": 120396.0
+   },
+   "validation": {
+    "n": 56962,
+    "fraud": 57,
+    "share": 0.0010006671114076052,
+    "first_s": 120396.0,
+    "last_s": 145248.0
+   }
+  },
+  "amount": {
+   "legit": {
+    "median": 22.0,
+    "mean": 88.29102242231328,
+    "max": 25691.16
+   },
+   "fraud": {
+    "median": 9.21,
+    "mean": 122.21132113821139,
+    "max": 2125.87
+   }
+  },
+  "zero_amount": [
+   1825,
+   27
+  ],
+  "duplicates": 1081,
+  "by_hour": [
+   {
+    "hour": 0,
+    "n": 7695,
+    "fraud": 6,
+    "share": 0.0007797270955165692
+   },
+   {
+    "hour": 1,
+    "n": 4220,
+    "fraud": 10,
+    "share": 0.002369668246445498
+   },
+   {
+    "hour": 2,
+    "n": 3328,
+    "fraud": 57,
+    "share": 0.017127403846153848
+   },
+   {
+    "hour": 3,
+    "n": 3492,
+    "fraud": 17,
+    "share": 0.004868270332187858
+   },
+   {
+    "hour": 4,
+    "n": 2209,
+    "fraud": 23,
+    "share": 0.01041195110909914
+   },
+   {
+    "hour": 5,
+    "n": 2990,
+    "fraud": 11,
+    "share": 0.0036789297658862876
+   },
+   {
+    "hour": 6,
+    "n": 4101,
+    "fraud": 9,
+    "share": 0.0021945866861741038
+   },
+   {
+    "hour": 7,
+    "n": 7243,
+    "fraud": 23,
+    "share": 0.003175479773574486
+   },
+   {
+    "hour": 8,
+    "n": 10276,
+    "fraud": 9,
+    "share": 0.0008758271701050993
+   },
+   {
+    "hour": 9,
+    "n": 15838,
+    "fraud": 16,
+    "share": 0.0010102285642126531
+   },
+   {
+    "hour": 10,
+    "n": 16598,
+    "fraud": 8,
+    "share": 0.0004819857814194481
+   },
+   {
+    "hour": 11,
+    "n": 16856,
+    "fraud": 53,
+    "share": 0.003144280968201234
+   },
+   {
+    "hour": 12,
+    "n": 15420,
+    "fraud": 17,
+    "share": 0.0011024643320363165
+   },
+   {
+    "hour": 13,
+    "n": 15365,
+    "fraud": 17,
+    "share": 0.0011064106736088514
+   },
+   {
+    "hour": 14,
+    "n": 16570,
+    "fraud": 23,
+    "share": 0.001388050694025347
+   },
+   {
+    "hour": 15,
+    "n": 16461,
+    "fraud": 26,
+    "share": 0.0015794909179272219
+   },
+   {
+    "hour": 16,
+    "n": 16453,
+    "fraud": 22,
+    "share": 0.0013371421625235518
+   },
+   {
+    "hour": 17,
+    "n": 16166,
+    "fraud": 29,
+    "share": 0.0017938884077693925
+   },
+   {
+    "hour": 18,
+    "n": 17039,
+    "fraud": 33,
+    "share": 0.001936733376371853
+   },
+   {
+    "hour": 19,
+    "n": 15649,
+    "fraud": 19,
+    "share": 0.0012141350885040577
+   },
+   {
+    "hour": 20,
+    "n": 16756,
+    "fraud": 18,
+    "share": 0.0010742420625447602
+   },
+   {
+    "hour": 21,
+    "n": 17703,
+    "fraud": 16,
+    "share": 0.0009038016155453877
+   },
+   {
+    "hour": 22,
+    "n": 15441,
+    "fraud": 9,
+    "share": 0.0005828638041577618
+   },
+   {
+    "hour": 23,
+    "n": 10938,
+    "fraud": 21,
+    "share": 0.0019199122325836533
+   }
+  ]
+ },
+ "rules": {
+  "thresholds": {
+   "V14": {
+    "q": 0.002,
+    "threshold": -5.606346429,
+    "precision": 0.6480938416422287,
+    "recall": 0.6138888888888889,
+    "f1": 0.630527817403709,
+    "alerts_per_1000": 1.9955057231806372,
+    "dollar_recall": 0.47846623723287557,
+    "tp": 221,
+    "flagged": 341,
+    "positives": 360,
+    "n": 170884
+   },
+   "V17": {
+    "q": 0.002,
+    "threshold": -3.172027522,
+    "precision": 0.7917888563049853,
+    "recall": 0.75,
+    "f1": 0.7703281027104136,
+    "alerts_per_1000": 1.9955057231806372,
+    "dollar_recall": 0.7782365497383215,
+    "tp": 270,
+    "flagged": 341,
+    "positives": 360,
+    "n": 170884
+   },
+   "V12": {
+    "q": 0.002,
+    "threshold": -4.291610966,
+    "precision": 0.7302052785923754,
+    "recall": 0.6916666666666667,
+    "f1": 0.7104136947218259,
+    "alerts_per_1000": 1.9955057231806372,
+    "dollar_recall": 0.586418363846302,
+    "tp": 249,
+    "flagged": 341,
+    "positives": 360,
+    "n": 170884
+   },
+   "V10": {
+    "q": 0.002,
+    "threshold": -4.16745554,
+    "precision": 0.6451612903225806,
+    "recall": 0.6111111111111112,
+    "f1": 0.6276747503566334,
+    "alerts_per_1000": 1.9955057231806372,
+    "dollar_recall": 0.5354564198725241,
+    "tp": 220,
+    "flagged": 341,
+    "positives": 360,
+    "n": 170884
+   },
+   "V16": {
+    "q": 0.002,
+    "threshold": -3.538354314,
+    "precision": 0.6158357771260997,
+    "recall": 0.5833333333333334,
+    "f1": 0.5991440798858774,
+    "alerts_per_1000": 1.9955057231806372,
+    "dollar_recall": 0.5233175378576076,
+    "tp": 210,
+    "flagged": 341,
+    "positives": 360,
+    "n": 170884
+   },
+   "V3": {
+    "q": 0.002,
+    "threshold": -7.682125251,
+    "precision": 0.3812316715542522,
+    "recall": 0.3611111111111111,
+    "f1": 0.3708987161198289,
+    "alerts_per_1000": 1.9955057231806372,
+    "dollar_recall": 0.2588393337718291,
+    "tp": 130,
+    "flagged": 341,
+    "positives": 360,
+    "n": 170884
+   }
+  },
+  "k_search": {
+   "1": {
+    "train": {
+     "precision": 0.3659730722154223,
+     "recall": 0.8305555555555556,
+     "f1": 0.5080713678844521,
+     "alerts_per_1000": 4.781021043514899,
+     "dollar_recall": 0.8075584264141117,
+     "tp": 299,
+     "flagged": 817,
+     "positives": 360,
+     "n": 170884
+    },
+    "validation": {
+     "precision": 0.185,
+     "recall": 0.6491228070175439,
+     "f1": 0.28793774319066145,
+     "alerts_per_1000": 3.511112671605632,
+     "dollar_recall": 0.38376710497592614,
+     "tp": 37,
+     "flagged": 200,
+     "positives": 57,
+     "n": 56962
+    }
+   },
+   "2": {
+    "train": {
+     "precision": 0.7927927927927928,
+     "recall": 0.7333333333333333,
+     "f1": 0.7619047619047619,
+     "alerts_per_1000": 1.9486903396456074,
+     "dollar_recall": 0.7227717250860269,
+     "tp": 264,
+     "flagged": 333,
+     "positives": 360,
+     "n": 170884
+    },
+    "validation": {
+     "precision": 0.8285714285714286,
+     "recall": 0.5087719298245614,
+     "f1": 0.6304347826086958,
+     "alerts_per_1000": 0.6144447175309856,
+     "dollar_recall": 0.3766810644022732,
+     "tp": 29,
+     "flagged": 35,
+     "positives": 57,
+     "n": 56962
+    }
+   },
+   "3": {
+    "train": {
+     "precision": 0.825,
+     "recall": 0.6416666666666667,
+     "f1": 0.721875,
+     "alerts_per_1000": 1.6385384237260363,
+     "dollar_recall": 0.5208028257586583,
+     "tp": 231,
+     "flagged": 280,
+     "positives": 360,
+     "n": 170884
+    },
+    "validation": {
+     "precision": 1.0,
+     "recall": 0.3508771929824561,
+     "f1": 0.5194805194805194,
+     "alerts_per_1000": 0.3511112671605632,
+     "dollar_recall": 0.3323064420260173,
+     "tp": 20,
+     "flagged": 20,
+     "positives": 57,
+     "n": 56962
+    }
+   },
+   "4": {
+    "train": {
+     "precision": 0.8353413654618473,
+     "recall": 0.5777777777777777,
+     "f1": 0.6830870279146141,
+     "alerts_per_1000": 1.4571288125277966,
+     "dollar_recall": 0.48777547686420053,
+     "tp": 208,
+     "flagged": 249,
+     "positives": 360,
+     "n": 170884
+    },
+    "validation": {
+     "precision": 1.0,
+     "recall": 0.24561403508771928,
+     "f1": 0.3943661971830986,
+     "alerts_per_1000": 0.24577788701239422,
+     "dollar_recall": 0.2364842381177802,
+     "tp": 14,
+     "flagged": 14,
+     "positives": 57,
+     "n": 56962
+    }
+   },
+   "5": {
+    "train": {
+     "precision": 0.8251121076233184,
+     "recall": 0.5111111111111111,
+     "f1": 0.6312178387650085,
+     "alerts_per_1000": 1.3049788160389504,
+     "dollar_recall": 0.3759090033215809,
+     "tp": 184,
+     "flagged": 223,
+     "positives": 360,
+     "n": 170884
+    },
+    "validation": {
+     "precision": 1.0,
+     "recall": 0.17543859649122806,
+     "f1": 0.29850746268656714,
+     "alerts_per_1000": 0.1755556335802816,
+     "dollar_recall": 0.22868771303293492,
+     "tp": 10,
+     "flagged": 10,
+     "positives": 57,
+     "n": 56962
+    }
+   },
+   "6": {
+    "train": {
+     "precision": 0.7916666666666666,
+     "recall": 0.31666666666666665,
+     "f1": 0.45238095238095233,
+     "alerts_per_1000": 0.842676903630533,
+     "dollar_recall": 0.24591698487488178,
+     "tp": 114,
+     "flagged": 144,
+     "positives": 360,
+     "n": 170884
+    },
+    "validation": {
+     "precision": 1.0,
+     "recall": 0.017543859649122806,
+     "f1": 0.034482758620689655,
+     "alerts_per_1000": 0.01755556335802816,
+     "dollar_recall": 0.003720845811779653,
+     "tp": 1,
+     "flagged": 1,
+     "positives": 57,
+     "n": 56962
+    }
+   }
+  },
+  "k": 2,
+  "sql": "((V14 < -5.606346429) + (V17 < -3.172027522) + (V12 < -4.291610966) + (V10 < -4.16745554) + (V16 < -3.538354314) + (V3 < -7.682125251)) >= 2",
+  "amount_threshold": 1006.95
+ },
+ "bootstrap": {
+  "n": 2000,
+  "f1_ci": {
+   "sql_rules": [
+    0.5128099173553718,
+    0.7164179104477612
+   ],
+   "logistic_cut": [
+    0.7017478397486253,
+    0.8613194834362716
+   ],
+   "boosting_cut": [
+    0.696280193236715,
+    0.8513578901482126
+   ]
+  },
+  "boost_minus_rules_ci": [
+   0.06455590600500297,
+   0.2579204820016628
+  ],
+  "boost_minus_rules_share_positive": 0.9995
+ },
+ "models": {
+  "logistic": {
+   "cut": 0.999992645813386,
+   "val_ap": 0.7617972798004773,
+   "test_ap": 0.7483956712577766
+  },
+  "boosting": {
+   "cut": 0.3697898432131917,
+   "val_ap": 0.7388543059199428,
+   "test_ap": 0.7739802791486183,
+   "n_iter": 82
+  }
+ },
+ "test": {
+  "flag_nothing": {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "alerts_per_1000": 0.0,
+   "dollar_recall": 0.0,
+   "tp": 0,
+   "flagged": 0,
+   "positives": 75,
+   "n": 56961
+  },
+  "amount_rule": {
+   "precision": 0.0040650406504065045,
+   "recall": 0.02666666666666667,
+   "f1": 0.0070546737213403885,
+   "alerts_per_1000": 8.637488808131879,
+   "dollar_recall": 0.3366324848691854,
+   "tp": 2,
+   "flagged": 492,
+   "positives": 75,
+   "n": 56961
+  },
+  "sql_rules": {
+   "precision": 0.8085106382978723,
+   "recall": 0.5066666666666667,
+   "f1": 0.6229508196721312,
+   "alerts_per_1000": 0.8251259633784519,
+   "dollar_recall": 0.3790983871677237,
+   "tp": 38,
+   "flagged": 47,
+   "positives": 75,
+   "n": 56961
+  },
+  "logistic_cut": {
+   "precision": 0.9615384615384616,
+   "recall": 0.6666666666666666,
+   "f1": 0.7874015748031495,
+   "alerts_per_1000": 0.9129053211846702,
+   "dollar_recall": 0.6034588045944891,
+   "tp": 50,
+   "flagged": 52,
+   "positives": 75,
+   "n": 56961,
+   "ap": 0.7483956712577766
+  },
+  "logistic_050": {
+   "precision": 0.026789284286285485,
+   "recall": 0.8933333333333333,
+   "f1": 0.05201863354037267,
+   "alerts_per_1000": 43.907234774670385,
+   "dollar_recall": 0.6970861376121388,
+   "tp": 67,
+   "flagged": 2501,
+   "positives": 75,
+   "n": 56961,
+   "ap": 0.7483956712577766
+  },
+  "boosting_cut": {
+   "precision": 0.8571428571428571,
+   "recall": 0.72,
+   "f1": 0.782608695652174,
+   "alerts_per_1000": 1.1060199083583504,
+   "dollar_recall": 0.6476958984430593,
+   "tp": 54,
+   "flagged": 63,
+   "positives": 75,
+   "n": 56961,
+   "ap": 0.7739802791486183
+  },
+  "boosting_050": {
+   "precision": 0.8666666666666667,
+   "recall": 0.6933333333333334,
+   "f1": 0.7703703703703704,
+   "alerts_per_1000": 1.0533522936746196,
+   "dollar_recall": 0.6155298178609595,
+   "tp": 52,
+   "flagged": 60,
+   "positives": 75,
+   "n": 56961,
+   "ap": 0.7739802791486183
+  }
+ },
+ "claims": {
+  "c1": {
+   "text": "Balanced logistic regression at a 0.5 cut-off has test recall of at least 0.85 and precision of at most 0.10, the pattern the submitted report gave (91% and 6%)",
+   "blind": true,
+   "holds": true
+  },
+  "c2": {
+   "text": "Gradient boosting at the validation-chosen cut-off reaches test precision of at least 0.80 and recall of at least 0.75 (the report gave 85% and 88% for XGBoost)",
+   "blind": true,
+   "holds": false
+  },
+  "c3": {
+   "text": "The best SQL rule set reaches test F1 of at least 0.60",
+   "blind": true,
+   "holds": true
+  },
+  "c4": {
+   "text": "Gradient boosting beats the best SQL rule set on test F1 by at least 0.10",
+   "blind": true,
+   "holds": true
+  },
+  "c5": {
+   "text": "Gradient boosting has a higher test average precision than logistic regression",
+   "blind": true,
+   "holds": true
+  },
+  "c6": {
+   "text": "The best SQL rule set catches at least half of the test fraud by dollar amount",
+   "blind": true,
+   "holds": false
+  }
+ },
+ "tables": {
+  "results": {
+   "columns": [
+    "Method",
+    "Precision",
+    "Recall",
+    "F1",
+    "Average precision",
+    "Alerts per 1,000",
+    "Fraud dollars caught"
+   ],
+   "rows": [
+    {
+     "Method": "Approve everything",
+     "Precision": "0.00",
+     "Recall": "0.00",
+     "F1": "0.00",
+     "Average precision": "",
+     "Alerts per 1,000": "0.00",
+     "Fraud dollars caught": "0%"
+    },
+    {
+     "Method": "SQL: top 1% of amounts",
+     "Precision": "0.00",
+     "Recall": "0.03",
+     "F1": "0.01",
+     "Average precision": "",
+     "Alerts per 1,000": "8.64",
+     "Fraud dollars caught": "34%"
+    },
+    {
+     "Method": "SQL: 2 of 6 PCA flags",
+     "Precision": "0.81",
+     "Recall": "0.51",
+     "F1": "0.62",
+     "Average precision": "",
+     "Alerts per 1,000": "0.83",
+     "Fraud dollars caught": "38%"
+    },
+    {
+     "Method": "Logistic regression, cut-off 0.5",
+     "Precision": "0.03",
+     "Recall": "0.89",
+     "F1": "0.05",
+     "Average precision": "0.748",
+     "Alerts per 1,000": "43.91",
+     "Fraud dollars caught": "70%"
+    },
+    {
+     "Method": "Logistic regression, validation cut-off",
+     "Precision": "0.96",
+     "Recall": "0.67",
+     "F1": "0.79",
+     "Average precision": "0.748",
+     "Alerts per 1,000": "0.91",
+     "Fraud dollars caught": "60%"
+    },
+    {
+     "Method": "Gradient boosting, cut-off 0.5",
+     "Precision": "0.87",
+     "Recall": "0.69",
+     "F1": "0.77",
+     "Average precision": "0.774",
+     "Alerts per 1,000": "1.05",
+     "Fraud dollars caught": "62%"
+    },
+    {
+     "Method": "Gradient boosting, validation cut-off",
+     "Precision": "0.86",
+     "Recall": "0.72",
+     "F1": "0.78",
+     "Average precision": "0.774",
+     "Alerts per 1,000": "1.11",
+     "Fraud dollars caught": "65%"
+    }
+   ]
+  },
+  "submitted": {
+   "columns": [
+    "Model",
+    "Submitted report (recall / precision)",
+    "This rebuild, test (recall / precision)"
+   ],
+   "rows": [
+    {
+     "Model": "Logistic regression",
+     "Submitted report (recall / precision)": "91% / 6%",
+     "This rebuild, test (recall / precision)": "89% / 3% (cut-off 0.5)"
+    },
+    {
+     "Model": "XGBoost (report) / gradient boosting (here)",
+     "Submitted report (recall / precision)": "88% / 85%",
+     "This rebuild, test (recall / precision)": "72% / 86% (validation cut-off)"
+    }
+   ]
+  },
+  "tables": {
+   "columns": [
+    "Table",
+    "Rows after the run"
+   ],
+   "rows": [
+    {
+     "Table": "card_issuer",
+     "Rows after the run": "0"
+    },
+    {
+     "Table": "cardholder",
+     "Rows after the run": "0"
+    },
+    {
+     "Table": "card",
+     "Rows after the run": "0"
+    },
+    {
+     "Table": "merchant_category",
+     "Rows after the run": "0"
+    },
+    {
+     "Table": "merchant",
+     "Rows after the run": "0"
+    },
+    {
+     "Table": "txn",
+     "Rows after the run": "284,807"
+    },
+    {
+     "Table": "fraud_rule",
+     "Rows after the run": "2"
+    },
+    {
+     "Table": "fraud_alert",
+     "Rows after the run": "162"
+    },
+    {
+     "Table": "app_role",
+     "Rows after the run": "3"
+    },
+    {
+     "Table": "app_user",
+     "Rows after the run": "0"
+    },
+    {
+     "Table": "disposition",
+     "Rows after the run": "63"
+    },
+    {
+     "Table": "compliance_report",
+     "Rows after the run": "1"
+    }
+   ]
+  },
+  "claims": {
+   "columns": [
+    "Claim",
+    "Statement",
+    "Blind",
+    "Result"
+   ],
+   "rows": [
+    {
+     "Claim": "c1",
+     "Statement": "Balanced logistic regression at a 0.5 cut-off has test recall of at least 0.85 and precision of at most 0.10, the pattern the submitted report gave (91% and 6%)",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c2",
+     "Statement": "Gradient boosting at the validation-chosen cut-off reaches test precision of at least 0.80 and recall of at least 0.75 (the report gave 85% and 88% for XGBoost)",
+     "Blind": "yes",
+     "Result": "fails"
+    },
+    {
+     "Claim": "c3",
+     "Statement": "The best SQL rule set reaches test F1 of at least 0.60",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c4",
+     "Statement": "Gradient boosting beats the best SQL rule set on test F1 by at least 0.10",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c5",
+     "Statement": "Gradient boosting has a higher test average precision than logistic regression",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c6",
+     "Statement": "The best SQL rule set catches at least half of the test fraud by dollar amount",
+     "Blind": "yes",
+     "Result": "fails"
+    }
+   ]
+  }
+ },
+ "prose": {
+  "n_claims": 6,
+  "n_hold": 4,
+  "f1_gap_boost_vs_rules": 0.15965787598004277
+ },
+ "figures": {
+  "by_hour": "figures/fig1_by_hour.png",
+  "pr": "figures/fig2_precision_recall.png"
+ }
+}

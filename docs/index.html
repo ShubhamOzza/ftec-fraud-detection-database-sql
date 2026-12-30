@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a fraud database catch card fraud with plain SQL rules?</title>
+<meta name="description" content="A fraud detection database built and loaded with 284,807 real card transactions: SQL rules against logistic regression and gradient boosting on a time split, with alerts written back into the database.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Can a fraud database catch card fraud with plain SQL rules?</h1>
+    <p class="lead">A course project rebuilt so its numbers can be checked: a twelve-table fraud database loaded with
+      284,807 real card transactions, fraud rules learned and run in SQL, and two models scored against
+      them on the last fifth of the data.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-fraud-detection-database-sql">Code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-fraud-detection-database-sql/blob/main/notebooks/Fraud_Detection_Database.ipynb">The notebook</a>
+    </div>
+    <div class="meta">Shubham Oza &middot; FTEC 6310 Financial Information and Analytics &middot; UT Dallas, Fall 2025, rebuilt after submission</div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#data">Data</a><a href="#submitted">The submitted numbers</a><a href="#limits">Limits</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>Results at a glance</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">0.62</div><div class="l">test F1 of the SQL rule</div>
+      <div class="s">51% of fraud caught, 81% of alerts correct</div></div>
+    <div class="stat"><div class="n">0.78</div><div class="l">test F1 of gradient boosting</div>
+      <div class="s">logistic regression 0.79 with a tuned cut-off</div></div>
+    <div class="stat"><div class="n">0.83</div><div class="l">SQL alerts per 1,000 transactions</div>
+      <div class="s">a queue a small team can work</div></div>
+    <div class="stat"><div class="n">4 / 6</div><div class="l">blind claims hold</div>
+      <div class="s">boosting recall and the rule's dollar coverage fall short</div></div>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Method</th><th>Precision</th><th>Recall</th><th>F1</th><th>Average precision</th><th>Alerts per 1,000</th><th>Fraud dollars caught</th></tr></thead><tbody><tr><td>Approve everything</td><td>0.00</td><td>0.00</td><td>0.00</td><td></td><td>0.00</td><td>0%</td></tr><tr><td>SQL: top 1% of amounts</td><td>0.00</td><td>0.03</td><td>0.01</td><td></td><td>8.64</td><td>34%</td></tr><tr><td>SQL: 2 of 6 PCA flags</td><td>0.81</td><td>0.51</td><td>0.62</td><td></td><td>0.83</td><td>38%</td></tr><tr><td>Logistic regression, cut-off 0.5</td><td>0.03</td><td>0.89</td><td>0.05</td><td>0.748</td><td>43.91</td><td>70%</td></tr><tr><td>Logistic regression, validation cut-off</td><td>0.96</td><td>0.67</td><td>0.79</td><td>0.748</td><td>0.91</td><td>60%</td></tr><tr><td>Gradient boosting, cut-off 0.5</td><td>0.87</td><td>0.69</td><td>0.77</td><td>0.774</td><td>1.05</td><td>62%</td></tr><tr><td>Gradient boosting, validation cut-off</td><td>0.86</td><td>0.72</td><td>0.78</td><td>0.774</td><td>1.11</td><td>65%</td></tr></tbody></table></div>
+  <figure><img src="figures/fig2_precision_recall.png" alt="Precision against recall on the test set for both models, with the SQL rules as points">
+    <figcaption>The SQL rule sits below both model curves. With tuned cut-offs the two models are close.</figcaption></figure>
+</section>
+<section id="data">
+  <h2>The data and the database</h2>
+  <p class="sub">Two days of European card transactions from September 2013, 492 of them fraud
+    (0.173%). The publisher removed card, cardholder and merchant identifiers, so those tables
+    exist in the schema but stay empty. The split is by time: the model never sees a later transaction than the one it judges.</p>
+  <figure><img src="figures/fig1_by_hour.png" alt="Transactions and fraud share by hour of day">
+    <figcaption>Fraud is a far larger share of the few transactions in the early hours.</figcaption></figure>
+  <div class="scroll"><table><thead><tr><th>Table</th><th>Rows after the run</th></tr></thead><tbody><tr><td>card_issuer</td><td>0</td></tr><tr><td>cardholder</td><td>0</td></tr><tr><td>card</td><td>0</td></tr><tr><td>merchant_category</td><td>0</td></tr><tr><td>merchant</td><td>0</td></tr><tr><td>txn</td><td>284,807</td></tr><tr><td>fraud_rule</td><td>2</td></tr><tr><td>fraud_alert</td><td>162</td></tr><tr><td>app_role</td><td>3</td></tr><tr><td>app_user</td><td>0</td></tr><tr><td>disposition</td><td>63</td></tr><tr><td>compliance_report</td><td>1</td></tr></tbody></table></div>
+</section>
+<section id="submitted">
+  <h2>The submitted numbers</h2>
+  <p class="sub">My submitted report gave model results without code. The logistic pattern is what a 0.5 cut-off gives;
+    the boosting recall does not reproduce on a time split.</p>
+  <div class="scroll"><table><thead><tr><th>Model</th><th>Submitted report (recall / precision)</th><th>This rebuild, test (recall / precision)</th></tr></thead><tbody><tr><td>Logistic regression</td><td>91% / 6%</td><td>89% / 3% (cut-off 0.5)</td></tr><tr><td>XGBoost (report) / gradient boosting (here)</td><td>88% / 85%</td><td>72% / 86% (validation cut-off)</td></tr></tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Claim</th><th>Statement</th><th>Blind</th><th>Result</th></tr></thead><tbody><tr><td>c1</td><td>Balanced logistic regression at a 0.5 cut-off has test recall of at least 0.85 and precision of at most 0.10, the pattern the submitted report gave (91% and 6%)</td><td>yes</td><td>holds</td></tr><tr><td>c2</td><td>Gradient boosting at the validation-chosen cut-off reaches test precision of at least 0.80 and recall of at least 0.75 (the report gave 85% and 88% for XGBoost)</td><td>yes</td><td>fails</td></tr><tr><td>c3</td><td>The best SQL rule set reaches test F1 of at least 0.60</td><td>yes</td><td>holds</td></tr><tr><td>c4</td><td>Gradient boosting beats the best SQL rule set on test F1 by at least 0.10</td><td>yes</td><td>holds</td></tr><tr><td>c5</td><td>Gradient boosting has a higher test average precision than logistic regression</td><td>yes</td><td>holds</td></tr><tr><td>c6</td><td>The best SQL rule set catches at least half of the test fraud by dollar amount</td><td>yes</td><td>fails</td></tr></tbody></table></div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <div class="note">No card or merchant identifiers, so no per-card rules such as velocity. The components are anonymous,
+    so a rule on V14 cannot be explained in business terms. Two days of data say nothing about drift. Only
+    75 test frauds: the bootstrap intervals on F1 are wide, and the two models cannot
+    be told apart. One addition after pre-registration: those bootstrap intervals.</div>
+</section>
+</main>
+<footer><div class="wrap">Shubham Oza &middot; <a href="https://shubhamozza.github.io/shubhamoza.github.io/">Portfolio</a> &middot;
+  Every number on this page is generated from reports/results.json.</div></footer>
+</body>
+</html>
